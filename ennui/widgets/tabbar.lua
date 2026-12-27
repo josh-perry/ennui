@@ -214,6 +214,14 @@ end
 function TabBar:mouseMoved(event)
     local tabIndex = self:getTabAtPoint(event.x, event.y)
 
+    if self.hoveredTabIndex and tabIndex == nil then
+        love.mouse.setCursor()
+    end
+
+    if tabIndex then
+        love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+    end
+
     if tabIndex ~= self.hoveredTabIndex then
         self.hoveredTabIndex = tabIndex
         self:invalidateRender()
@@ -266,6 +274,8 @@ end
 ---Handle mouse exited
 ---@param event MouseEvent
 function TabBar:mouseExited(event)
+    love.mouse.setCursor()
+
     if self.hoveredTabIndex then
         self.hoveredTabIndex = nil
         self:invalidateRender()

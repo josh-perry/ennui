@@ -301,11 +301,18 @@ end
 
 ---Handle mouse events for header
 function CollapseableHeader:mouseMoved(event)
+    local previous = self.__headerHovered
     self.__headerHovered = self:__isInHeader(event.x, event.y)
+    if self.__headerHovered then
+        love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+    elseif previous and not self.__headerHovered then
+        love.mouse.setCursor()
+    end
 end
 
 function CollapseableHeader:mouseExited(event)
     self.__headerHovered = false
+    love.mouse.setCursor()
 end
 
 function CollapseableHeader:clicked(event)

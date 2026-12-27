@@ -464,6 +464,18 @@ function TextInput:mouseReleased()
     self.__selectionAnchor = nil
 end
 
+---Handle mouse entered
+---@param event MouseEvent
+function TextInput:mouseEntered(event)
+    love.mouse.setCursor(love.mouse.getSystemCursor("ibeam"))
+end
+
+---Handle mouse exited
+---@param event MouseEvent
+function TextInput:mouseExited(event)
+    love.mouse.setCursor()
+end
+
 ---Override hitTest to return TextInput itself, not the Text child
 ---@param x number Point X
 ---@param y number Point Y
