@@ -227,6 +227,18 @@ function Slider:__calculateContentHeight()
     return math.max(self.props.thumbSize, self.props.trackHeight) + self.padding.top + self.padding.bottom
 end
 
+---Handle mouse entered
+---@param event MouseEvent
+function Slider:mouseEntered(event)
+    love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+end
+
+---Handle mouse exited
+---@param event MouseEvent
+function Slider:mouseExited(event)
+    love.mouse.setCursor()
+end
+
 ---Render the slider
 function Slider:render()
     local trackHeight = self.props.trackHeight

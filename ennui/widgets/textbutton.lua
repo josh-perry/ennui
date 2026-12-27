@@ -183,6 +183,18 @@ function TextButton:__calculateContentHeight()
     return self.padding.top + self.padding.bottom + 10
 end
 
+---Handle mouse entered
+---@param event MouseEvent
+function TextButton:mouseEntered(event)
+    love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+end
+
+---Handle mouse exited
+---@param event MouseEvent
+function TextButton:mouseExited(event)
+    love.mouse.setCursor()
+end
+
 ---Render the text button
 function TextButton:render()
     local bgColor

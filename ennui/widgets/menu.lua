@@ -134,6 +134,7 @@ end
 function Menu:clicked(event)
     local index = self:getItemAtY(event.y)
     if index > 0 then
+        love.mouse.setCursor()
         self.props.selectedIndex = index
         if self.onItemSelected then
             self.onItemSelected(index, self.props.items[index])
@@ -148,9 +149,16 @@ function Menu:mouseMoved(event)
     self.props.hoveredIndex = self:getItemAtY(event.y)
 end
 
+---Handle mouse entered
+---@param event MouseEvent
+function Menu:mouseEntered(event)
+    love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+end
+
 ---Handle mouse exited
 function Menu:mouseExited(event)
     self.props.hoveredIndex = 0
+    love.mouse.setCursor()
 end
 
 ---Override measure

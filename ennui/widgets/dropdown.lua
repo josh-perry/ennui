@@ -346,6 +346,18 @@ function Dropdown:keyPressed(event)
     end
 end
 
+---Handle mouse entered
+---@param event MouseEvent
+function Dropdown:mouseEntered(event)
+    love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+end
+
+---Handle mouse exited
+---@param event MouseEvent
+function Dropdown:mouseExited(event)
+    love.mouse.setCursor()
+end
+
 ---Render the dropdown button
 function Dropdown:render()
     local cornerRadius = self.props.cornerRadius

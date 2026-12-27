@@ -206,6 +206,18 @@ function Checkbox:__calculateContentHeight()
     return self.__layoutContainer.desiredHeight + self.padding.top + self.padding.bottom
 end
 
+---Handle mouse entered
+---@param event MouseEvent
+function Checkbox:mouseEntered(event)
+    love.mouse.setCursor(love.mouse.getSystemCursor("hand"))
+end
+
+---Handle mouse exited
+---@param event MouseEvent
+function Checkbox:mouseExited(event)
+    love.mouse.setCursor()
+end
+
 ---Render the checkbox
 function Checkbox:render()
     local boxSize = self.props.boxSize
